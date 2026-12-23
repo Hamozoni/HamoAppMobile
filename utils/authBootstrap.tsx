@@ -84,7 +84,7 @@ export function AuthBootstrap() {
 
                 setIsSyncing(true);
             } catch (e: any) {
-                console.log("THE ERROR IS HERE", e)
+                console.log("THE ERROR IS HERE", e.response)
                 if (e?.response?.status === 401) {
                     await SecureStore.deleteItemAsync("accessToken");
                     await SecureStore.deleteItemAsync("refreshToken");

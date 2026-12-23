@@ -1,4 +1,5 @@
 import { Image, StyleSheet, Text, View } from "react-native";
+import AnimatedBorder from "./animatedBorder";
 interface AvatarProps {
     profilePicture: string | null | undefined;
     displayName: string | null | undefined;
@@ -20,18 +21,21 @@ export default function Avatar({ profilePicture, displayName, width = 40, height
         (displayName?.charCodeAt(0) ?? 0) % AVATAR_COLORS.length
     ];
     return (
-        <View style={[styles.avatarContainer, { backgroundColor: avatarColor.bg, width, height }]}>
-            {profilePicture ? (
-                <Image
-                    source={{ uri: profilePicture }}
-                    style={[styles.avatarImage, { width, height }]}
-                />
-            ) : (
-                <Text style={[styles.avatarInitials, { color: avatarColor.text, fontSize: (width / 2) - 2 }]}>
-                    {initials}
-                </Text>
-            )}
-        </View>
+        <AnimatedBorder >
+            <View style={[styles.avatarContainer, { backgroundColor: avatarColor.bg, width, height }]}>
+                {profilePicture ? (
+                    <Image
+                        source={{ uri: profilePicture }}
+                        style={[styles.avatarImage, { width, height }]}
+                    />
+                ) : (
+                    <Text style={[styles.avatarInitials, { color: avatarColor.text, fontSize: (width / 2) - 2 }]}>
+                        {initials}
+                    </Text>
+                )}
+            </View>
+
+        </AnimatedBorder>
     )
 };
 

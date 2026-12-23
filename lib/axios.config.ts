@@ -9,7 +9,7 @@ declare module "axios" {
 }
 
 // One source of truth for both the main instance and the refresh call
-export const API_URL = "http://172.20.10.3:5500/api";
+export const API_URL = "http://172.20.10.2:5500/api";
 
 export const axiosInstance: AxiosInstance = axios.create({
     baseURL: API_URL,
@@ -72,6 +72,8 @@ axiosInstance.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
         const original: any = error.config;
+
+        console.log({ error })
 
         if (error.response?.status !== 401 || !original || original._retry || original.skipAuth) {
             return Promise.reject(error);
